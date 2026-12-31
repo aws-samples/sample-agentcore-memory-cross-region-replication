@@ -3,7 +3,7 @@
 
 # AgentCore Memory DR - Latency Comparison Analysis
 
-This document analyzes the latency impact of the mapping layer in the Disaster Recovery (DR) architecture for AgentCore Memory. It compares record retrieval performance between the primary region (normal operation) and secondary region (DR failover scenario).
+This document analyzes the latency impact of the mapping layer in the Disaster Recovery (DR) architecture for AgentCore Memory. It compares record retrieval performance between the primary region (normal operation) and secondary region (DR failover scenario). Please note that the numbers in this document are only indicative. Actual numbers may vary based on the regions selected, Lambda configuration, and other factors.
 
 ## Table of Contents
 

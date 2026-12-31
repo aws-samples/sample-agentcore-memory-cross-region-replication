@@ -10,7 +10,7 @@ Handles all DR scenarios:
 1. Record retrieval from primary (us-east-1) when active
 2. Record retrieval from secondary (us-west-2) with mapping table lookup
 3. Failover/failback between regions
-4. Update/delete operations (always go to primary for replication)
+4. Update/delete operations (primary when active; secondary with ID translation during failover)
 
 Usage:
     # Show current DR status
@@ -25,10 +25,10 @@ Usage:
     # Create a record (always goes to primary)
     python scripts/dr_client.py create --namespace "test/demo" --content "Hello world"
     
-    # Update a record (always goes to primary)
+    # Update a record (active region; ID translated during failover)
     python scripts/dr_client.py update --record-id "mem-abc123" --content "Updated content"
     
-    # Delete a record (always goes to primary)
+    # Delete a record (active region; ID translated during failover)
     python scripts/dr_client.py delete --record-id "mem-abc123"
     
     # Failover to secondary region
@@ -44,7 +44,8 @@ Key behaviors:
 - Reads ACTIVE_REGION from DynamoDB config table
 - Routes reads to active region with automatic namespace translation
 - Translates record IDs via mapping table during failover
-- Routes writes (create/update/delete) to primary for replication flow
+- Routes creates to primary for the replication flow
+- Routes updates/deletes to the active region (secondary during failover)
 """
 
 import argparse
@@ -1008,8 +1009,8 @@ Commands:
   list      List records in active region
   get       Get a specific record (auto-translates ID during failover)
   create    Create a record (always in primary)
-  update    Update a record (always in primary)
-  delete    Delete a record (always in primary)
+  update    Update a record (active region; ID translated during failover)
+  delete    Delete a record (active region; ID translated during failover)
   failover  Switch active region
 
 Examples:
